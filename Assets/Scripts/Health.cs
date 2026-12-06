@@ -16,6 +16,12 @@ public class Health : MonoBehaviour
     }
 
     // Update is called once per frame
+    public void IncreaseHealth(int amount)
+    {
+        maxHealth += amount;
+        currentHealth += amount;
+        OnDamagetaken?.Invoke(currentHealth,maxHealth);
+    }
     public void OnDamage(int damage)
     {
         currentHealth -= damage;

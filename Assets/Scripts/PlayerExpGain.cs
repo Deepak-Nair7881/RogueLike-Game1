@@ -5,6 +5,7 @@ public class PlayerExpGain : MonoBehaviour
     [SerializeField] private int playerLevel;
     [SerializeField]private int[] xpThresholds={20,40,60,100,160,260,420};
     public event System.Action<int,int> expgainup;
+    public event System.Action levelup;
     void Start()
     {
         expgainup?.Invoke(stats.playerxp,xpThresholds[stats.playerlevel - 1]);
@@ -28,6 +29,7 @@ public class PlayerExpGain : MonoBehaviour
         {
             stats.playerxp-=xpThresholds[stats.playerlevel - 1];
             stats.playerlevel+=1;
+            levelup?.Invoke();
             Debug.Log(stats.playerlevel);
         }
         expgainup?.Invoke(stats.playerxp,xpThresholds[stats.playerlevel - 1]);

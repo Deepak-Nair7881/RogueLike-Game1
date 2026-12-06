@@ -10,4 +10,5 @@ public class PlayerStats : MonoBehaviour
     public int meleedmg=7;
     public int playerxp=0;
     public int playerlevel=1;
+    public float fireCooldown = 0.3f;
 }

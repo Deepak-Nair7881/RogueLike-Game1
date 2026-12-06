@@ -7,7 +7,7 @@ public class PlayerAttack : MonoBehaviour
     // public float meleeRadius = 0.5f;
     private PlayerStats stats;
     public Bullet bulletPrefab;
-
+    public float nextShootTime=0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -32,14 +32,15 @@ public class PlayerAttack : MonoBehaviour
     }
     public void OnShoot(InputAction.CallbackContext context)
     {
-        if (context.performed)
-        {
-            Vector2 worldMousePos = Camera.main.ScreenToWorldPoint(mouseaim);
-            Vector2 direction = (worldMousePos - (Vector2)transform.position).normalized;
-            Bullet bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
-            bullet.Launch(direction, stats.rngdamage, true,stats.bulletspeed);
+        if(!context.performed)return;
+        if(Time.time < nextShootTime) return;
+        nextShootTime = Time.time + stats.fireCooldown;
+        Vector2 worldMousePos = Camera.main.ScreenToWorldPoint(mouseaim);
+        Vector2 direction = (worldMousePos - (Vector2)transform.position).normalized;
+        Bullet bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+        bullet.Launch(direction, stats.rngdamage, true,stats.bulletspeed);
             
-        }
+        
     }
     // Update is called once per frame
     void Update()

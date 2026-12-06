@@ -4,26 +4,25 @@ public enum StatType{MoveSpeed,AtkPower,HealthBoost,BulletSpeed,RateOfFire}
 public class UpgradeStat : Upgrades
 {
     public StatType stat;
-    public float buff;
-    public override void Apply(GameObject player)
+    public float[] bufflevels={1.05f,1.25f,1.5f,1.75f,2.0f};
+    public override int maxRank=>bufflevels.Length;
+    public override void Apply(GameObject player,int rank)
     {
         PlayerStats stats=player.GetComponent<PlayerStats>();
         switch (stat)
         {
             case StatType.MoveSpeed: 
-            stats.movespeed*=buff ; 
+            stats.movespeed*=bufflevels[rank]; 
             break;
             case StatType.AtkPower: 
-            stats.rngdamage+=(int)buff ; 
+            stats.rngdamage+=(int)bufflevels[rank]; 
             break;
-            // case StatType.HealthBoost: 
-            // stats.+=buff ; 
-            // break;
-            // case StatType.RateOfFire: 
-            // stats.movespeed+=buff ; 
-            // break;
-            
-            
+            case StatType.HealthBoost: 
+            player.GetComponent<Health>().IncreaseHealth((int)bufflevels[rank]);
+            break;
+            case StatType.RateOfFire: 
+            stats.fireCooldown-=bufflevels[rank]; ; 
+            break;
         }
     }
 }
